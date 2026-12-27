@@ -21,7 +21,7 @@ class NewsDetail : Fragment(R.layout.fragment_news_detail) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
+        (requireActivity() as MainActivity).showBackArrow()
         _binding = FragmentNewsDetailBinding.bind(view)
 
         val title = arguments?.getString(KEY_TITLE) ?: "No Title"
@@ -40,7 +40,7 @@ class NewsDetail : Fragment(R.layout.fragment_news_detail) {
     ) {
         binding.tvDetailTitle.text = title
         binding.tvDetailDescription.text = description
-        binding.tvDetailUrl.text = url
+        //binding.tvDetailUrl.text = url
 
         Glide.with(requireContext())
             .load(image)

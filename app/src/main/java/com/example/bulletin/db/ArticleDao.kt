@@ -25,5 +25,11 @@ interface ArticleDao {
     @Query("DELETE FROM articles")
     suspend fun clearAllArticles()
 
+    @Query("""
+    SELECT * FROM articles
+    WHERE title LIKE '%' || :query || '%'
+       OR description LIKE '%' || :query || '%'
+""")
+    fun searchArticles(query: String): Flow<List<Article>>
 
    }

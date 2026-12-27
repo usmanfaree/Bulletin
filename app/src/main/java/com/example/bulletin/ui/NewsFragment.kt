@@ -1,11 +1,10 @@
 package com.example.bulletin.ui
 
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -34,11 +33,11 @@ class NewsFragment : Fragment(R.layout.fragment_news) {
     }
 
     private lateinit var newsAdapter: NewsAdapter
-    private val viewModel: NewsViewModel by viewModels()
-
+    private val viewModel: NewsViewModel by activityViewModels()
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        (requireActivity() as MainActivity).hideBackArrow()
         _binding = FragmentNewsBinding.bind(view)
 
         initRecyclerView()
@@ -78,7 +77,7 @@ class NewsFragment : Fragment(R.layout.fragment_news) {
                     when (resource) {
                         is Resource.Loading -> {
                             binding.progressBar.visibility = View.VISIBLE
-                            Log.d("FRAGMENT_LOG", "Loading...")
+
                         }
 
                         is Resource.Success -> {
@@ -100,6 +99,9 @@ class NewsFragment : Fragment(R.layout.fragment_news) {
                             ).show()
                         }
                     }
+
+
+
                 }
             }
         }

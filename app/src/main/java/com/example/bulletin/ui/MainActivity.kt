@@ -1,7 +1,7 @@
 package com.example.bulletin.ui
 
 import android.os.Bundle
-import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -9,12 +9,14 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.example.bulletin.R
 import com.example.bulletin.databinding.ActivityMainBinding
+import com.example.bulletin.viewmodels.NewsViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+    private val viewModel: NewsViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,19 +49,37 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupToolbar() {
 
-        binding.topAppBar.setOnMenuItemClickListener { item ->
+        val searchItem = binding.topAppBar.menu.findItem(R.id.action_search)
+        val searchView = searchItem?.actionView as? androidx.appcompat.widget.SearchView
 
-            when (item.itemId) {
+        searchView?.queryHint = "Search news..."
 
-                R.id.action_search -> {
-                    Toast.makeText(this, "Search clicked", Toast.LENGTH_SHORT).show()
-                    true
-                }
-
-
-
-                else -> false
+        // 2. Typing/Submit listener set karein
+        searchView?.setOnQueryTextListener(object : androidx.appcompat.widget.SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean {
+                // Jab keyboard ka search press ho
+                return true
             }
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                viewModel.searchArticles(newText.orEmpty())
+                return true
+            }
+        })
+    }
+
+
+    fun showBackArrow() {
+        binding.topAppBar.setNavigationIcon(
+            androidx.appcompat.R.drawable.abc_ic_ab_back_material
+        )
+
+        binding.topAppBar.setNavigationOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
         }
+    }
+
+    fun hideBackArrow() {
+        binding.topAppBar.navigationIcon = null
     }
 }

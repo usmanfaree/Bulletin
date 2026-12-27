@@ -22,10 +22,11 @@
             android:id="@+id/topAppBar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="#111827"
+            android:background="@color/dark_navy"
             app:title="Bulletin News"
             app:titleCentered="true"
-
+            app:navigationIconTint="@android:color/white"
+            app:materialThemeOverlay="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
 
             app:titleTextColor="@android:color/white" />
 

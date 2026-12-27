@@ -1,12 +1,13 @@
 package com.example.bulletin.repository
 
-import android.util.Log
+
 import com.example.bulletin.api.NewsService
 import com.example.bulletin.db.ArticleDao
 import com.example.bulletin.model.Article
 import com.example.bulletin.utils.Resource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -17,7 +18,13 @@ class NewsRepository @Inject constructor(
 ) {
 
     fun getBreakingNews(category: String, apiKey: String): Flow<Resource<List<Article>>> = flow {
-        emit(Resource.Loading())
+        val cachedArticles = dao.getArticles().first()
+
+        if (cachedArticles.isNotEmpty()) {
+            emit(Resource.Success(cachedArticles))
+        } else {
+            emit(Resource.Loading())
+        }
 
         try {
             val response = apiService.getBreakingNews(category, "en", apiKey)
@@ -33,7 +40,7 @@ class NewsRepository @Inject constructor(
                 emit(Resource.Error("Server Error: ${response.code()} ${response.message()}"))
             }
         } catch (e: Exception) {
-            emit(Resource.Error("Network Error: ${e.localizedMessage ?: "Unable to fetch online news"}"))
+            emit(Resource.Error("Unable to fetch online news"))
         }
 
 
@@ -43,4 +50,9 @@ class NewsRepository @Inject constructor(
 
         emitAll(dbStream)
     }
+    fun searchArticles(query: String): Flow<List<Article>> {
+        return dao.searchArticles(query)
+    }
+
+
 }
