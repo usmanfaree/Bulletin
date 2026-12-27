@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.CancellationException
 import javax.inject.Inject
 
 class NewsRepository @Inject constructor(
@@ -39,7 +40,9 @@ class NewsRepository @Inject constructor(
             } else {
                 emit(Resource.Error("Server Error: ${response.code()} ${response.message()}"))
             }
-        } catch (e: Exception) {
+        } catch (e:CancellationException) {
+            throw e
+        } catch (e: Exception){
             emit(Resource.Error("Unable to fetch online news"))
         }
 
