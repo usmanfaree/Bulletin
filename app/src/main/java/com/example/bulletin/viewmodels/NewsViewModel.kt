@@ -22,6 +22,8 @@ class NewsViewModel @Inject constructor(
 {
 
     private var newsJob: Job? = null
+    private var searchJob: Job? = null
+
     private val _newsState = MutableStateFlow<Resource<List<Article>>>(Resource.Loading())
     val newsState: StateFlow<Resource<List<Article>>> = _newsState
 
@@ -38,7 +40,8 @@ class NewsViewModel @Inject constructor(
 
 
     fun searchArticles(query: String) {
-        viewModelScope.launch {
+        searchJob?.cancel()
+        searchJob=viewModelScope.launch {
             repository.searchArticles(query).collect { articles ->
                 _newsState.value = Resource.Success(articles)
             }
