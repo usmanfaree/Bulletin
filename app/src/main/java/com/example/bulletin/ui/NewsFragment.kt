@@ -10,6 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.bulletin.BuildConfig
 import com.example.bulletin.R
 import com.example.bulletin.adapter.NewsAdapter
 import com.example.bulletin.databinding.FragmentNewsBinding
@@ -17,6 +18,7 @@ import com.example.bulletin.utils.Resource
 import com.example.bulletin.viewmodels.NewsViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
+
 
 @AndroidEntryPoint
 class NewsFragment : Fragment(R.layout.fragment_news) {
@@ -45,8 +47,11 @@ class NewsFragment : Fragment(R.layout.fragment_news) {
 
         viewModel.getNews(
             CATEGORY_GENERAL,
-            "ef34ec679388b4c1f2732acec04c3a2c"
+            BuildConfig.NEWS_API_KEY
+
+
         )
+
     }
 
     private fun initRecyclerView() {

@@ -1,9 +1,19 @@
+
 plugins {
     alias(libs.plugins.android.application)
 
     id("com.google.devtools.ksp")
     id("com.google.dagger.hilt.android")
 }
+
+val newsApiKey = rootProject.file("local.properties")
+    .readLines()
+    .firstOrNull { it.startsWith("NEWS_API_KEY=") }
+    ?.substringAfter("=")
+    ?.trim()
+    ?: ""
+
+
 
 android {
     namespace = "com.example.bulletin"
@@ -32,7 +42,7 @@ android {
         buildConfigField(
             "String",
             "NEWS_API_KEY",
-            "\"PUT_YOUR_API_KEY_HERE\""
+            "\"$newsApiKey\""
         )
     }
 

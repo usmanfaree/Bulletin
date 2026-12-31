@@ -40,9 +40,12 @@ class NewsRepository @Inject constructor(
             } else {
                 emit(Resource.Error("Server Error: ${response.code()} ${response.message()}"))
             }
-        } catch (e:CancellationException) {
+        } catch
+            (e:CancellationException)
+        {
             throw e
-        } catch (e: Exception){
+        }
+        catch (e: Exception){
             emit(Resource.Error("Unable to fetch online news"))
         }
 

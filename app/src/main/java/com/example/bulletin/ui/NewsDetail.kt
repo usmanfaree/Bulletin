@@ -40,7 +40,6 @@ class NewsDetail : Fragment(R.layout.fragment_news_detail) {
     ) {
         binding.tvDetailTitle.text = title
         binding.tvDetailDescription.text = description
-        //binding.tvDetailUrl.text = url
 
         Glide.with(requireContext())
             .load(image)

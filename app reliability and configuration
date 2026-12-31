@@ -1,0 +1,92 @@
+[1mdiff --git a/app/build.gradle.kts b/app/build.gradle.kts[m
+[1mindex 9ed8048..4b98573 100644[m
+[1m--- a/app/build.gradle.kts[m
+[1m+++ b/app/build.gradle.kts[m
+[36m@@ -1,3 +1,4 @@[m
+[32m+[m
+ plugins {[m
+     alias(libs.plugins.android.application)[m
+ [m
+[36m@@ -5,6 +6,15 @@[m [mplugins {[m
+     id("com.google.dagger.hilt.android")[m
+ }[m
+ [m
+[32m+[m[32mval newsApiKey = rootProject.file("local.properties")[m
+[32m+[m[32m    .readLines()[m
+[32m+[m[32m    .firstOrNull { it.startsWith("NEWS_API_KEY=") }[m
+[32m+[m[32m    ?.substringAfter("=")[m
+[32m+[m[32m    ?.trim()[m
+[32m+[m[32m    ?: ""[m
+[32m+[m
+[32m+[m
+[32m+[m
+ android {[m
+     namespace = "com.example.bulletin"[m
+ [m
+[36m@@ -32,7 +42,7 @@[m [mandroid {[m
+         buildConfigField([m
+             "String",[m
+             "NEWS_API_KEY",[m
+[31m-            "\"PUT_YOUR_API_KEY_HERE\""[m
+[32m+[m[32m            "\"$newsApiKey\""[m
+         )[m
+     }[m
+ [m
+[1mdiff --git a/app/src/main/java/com/example/bulletin/adapter/NewsAdapter.kt b/app/src/main/java/com/example/bulletin/adapter/NewsAdapter.kt[m
+[1mindex 6c869a2..dfb5d67 100644[m
+[1m--- a/app/src/main/java/com/example/bulletin/adapter/NewsAdapter.kt[m
+[1m+++ b/app/src/main/java/com/example/bulletin/adapter/NewsAdapter.kt[m
+[36m@@ -26,13 +26,14 @@[m [mclass NewsAdapter([m
+     class ArticleViewHolder([m
+         private val binding: ItemNewsBinding,[m
+         private val onItemClick: (Article) -> Unit[m
+[31m-    ) : RecyclerView.ViewHolder(binding.root) {[m
+[32m+[m[32m    ) : RecyclerView.ViewHolder(binding.root)[m
+[32m+[m[32m    {[m
+ [m
+         fun bind(article: Article) {[m
+             binding.apply {[m
+                 tvTitle.text = article.title[m
+                 tvDescription.text = article.description[m
+[31m-                //tvSource.text = article.description[m
+[32m+[m
+ [m
+                 root.setOnClickListener {[m
+                     onItemClick(article)[m
+[1mdiff --git a/app/src/main/java/com/example/bulletin/repository/NewsRepository.kt b/app/src/main/java/com/example/bulletin/repository/NewsRepository.kt[m
+[1mindex a5f1ee9..d89e9c2 100644[m
+[1m--- a/app/src/main/java/com/example/bulletin/repository/NewsRepository.kt[m
+[1m+++ b/app/src/main/java/com/example/bulletin/repository/NewsRepository.kt[m
+[36m@@ -40,9 +40,12 @@[m [mclass NewsRepository @Inject constructor([m
+             } else {[m
+                 emit(Resource.Error("Server Error: ${response.code()} ${response.message()}"))[m
+             }[m
+[31m-        } catch (e:CancellationException) {[m
+[32m+[m[32m        } catch[m
+[32m+[m[32m            (e:CancellationException)[m
+[32m+[m[32m        {[m
+             throw e[m
+[31m-        } catch (e: Exception){[m
+[32m+[m[32m        }[m
+[32m+[m[32m        catch (e: Exception){[m
+             emit(Resource.Error("Unable to fetch online news"))[m
+         }[m
+ [m
+[1mdiff --git a/app/src/main/java/com/example/bulletin/ui/MainActivity.kt b/app/src/main/java/com/example/bulletin/ui/MainActivity.kt[m
+[1mindex ca55aa7..d0ec0b8 100644[m
+[1m--- a/app/src/main/java/com/example/bulletin/ui/MainActivity.kt[m
+[1m+++ b/app/src/main/java/com/example/bulletin/ui/MainActivity.kt[m
+[36m@@ -54,7 +54,7 @@[m [mclass MainActivity : AppCompatActivity() {[m
+ [m
+         searchView?.queryHint = "Search news..."[m
+ [m
+[31m-        // 2. Typing/Submit listener set karein[m
+[32m+[m
+         searchView?.setOnQueryTextListener(object : androidx.appcompat.widget.SearchView.OnQueryTextListener {[m
+             override fun onQueryTextSubmit(query: String?): Boolean {[m
+                 // Jab keyboard ka search press ho[m
+[1mdiff --git a/app/src/main/java/com/example/bulletin/ui/NewsDetail.kt b/app/src/main/java/com/example/bulletin/ui/NewsDetail.kt[m
+[1mindex 27e25ec..ecd84fb 100644[m
+[1m--- a/app/src/main/java/com/example/bulletin/ui/NewsDetail.kt[m
+[1m+++ b/app/src/main/java/com/example/bulletin/ui/NewsDetail.kt[m
+[36m@@ -40,7 +40,6 @@[m [mclass NewsDe

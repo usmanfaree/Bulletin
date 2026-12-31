@@ -54,7 +54,7 @@ class MainActivity : AppCompatActivity() {
 
         searchView?.queryHint = "Search news..."
 
-        // 2. Typing/Submit listener set karein
+
         searchView?.setOnQueryTextListener(object : androidx.appcompat.widget.SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 // Jab keyboard ka search press ho

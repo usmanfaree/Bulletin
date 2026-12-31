@@ -26,13 +26,14 @@ class NewsAdapter(
     class ArticleViewHolder(
         private val binding: ItemNewsBinding,
         private val onItemClick: (Article) -> Unit
-    ) : RecyclerView.ViewHolder(binding.root) {
+    ) : RecyclerView.ViewHolder(binding.root)
+    {
 
         fun bind(article: Article) {
             binding.apply {
                 tvTitle.text = article.title
                 tvDescription.text = article.description
-                //tvSource.text = article.description
+
 
                 root.setOnClickListener {
                     onItemClick(article)
